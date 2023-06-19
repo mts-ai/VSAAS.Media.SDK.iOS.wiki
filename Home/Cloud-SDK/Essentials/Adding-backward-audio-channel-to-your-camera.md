@@ -28,7 +28,7 @@ CloudPlayerSDK object or a ready-made RTMP(S) URL obtained through the correspon
 
 ## Set up dependencies ##
 1. Add MediaCaptureSDK.xcframework to your project
-2. Include MediaCaptureSDK.h in your <birdge>.h file
+2. Include MediaCaptureSDK.h in your birdge.h file
 ```swift
 #import <MediaCaptureSDK/MediaCaptureSDK.h>
 ```
