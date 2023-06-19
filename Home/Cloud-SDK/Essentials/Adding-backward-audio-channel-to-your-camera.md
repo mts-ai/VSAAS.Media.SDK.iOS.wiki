@@ -32,6 +32,7 @@ CloudPlayerSDK object or a ready-made RTMP(S) URL obtained through the correspon
 ```swift
 #import <MediaCaptureSDK/MediaCaptureSDK.h>
 ```
+3. Add the necessary permissions to use the microphone to your info.plist file
 
 ## Implementation ##
 1. Add MediaRecorder object and MediaCaptureConfig
@@ -73,6 +74,7 @@ CloudPlayerSDK object or a ready-made RTMP(S) URL obtained through the correspon
     }
 ```    
 4. Start backward audio channel.
+   You must start the audio backward channel only after receiving the CaptureNotifyCodes.CAPTURE_AUDIO_STARTED notification
 ```swift
     func startStreaming() {
         guard !isStreamingStarted, let backwardUrl = cloudPlayer?.getBackwardUrl() else {
@@ -116,3 +118,9 @@ CloudPlayerSDK object or a ready-made RTMP(S) URL obtained through the correspon
     it is recommended to start the work of the backward audio channel immediately at the start of stream playback 
     and stop on closing. And data transfer is regulated by the method - **muteMicrophone**
 
+## Documentation and examples ##
+1. For more information about the backward audio channel, see the wiki
+   https://github.com/mts-ai/VSAAS.Media.SDK.iOS/wiki
+
+2. A example of working with the backward audio channel can be found here
+   https://github.com/mts-ai/VSAAS.Media.SDK.iOS/tree/master/CloudSDK/src/streamland-player
