@@ -55,20 +55,9 @@ CloudPlayerSDK object or a ready-made RTMP(S) URL obtained through the correspon
 3. Configure your MediaRecorder for backward audio only and open it
 ```swift
     func setupAudioCapture() {
-        let audioFormat = AudioFormat.AUDIO_FORMAT_ALAW;
-        let audioSamplingRate: Int64 = 8000;
-        
         audioCaptureConfig.setStreamType(StreamType.STREAM_TYPE_RTMP_PUBLISH);
-
-        audioCaptureConfig.setAudioFormat(audioFormat);
-        audioCaptureConfig.setAudioSamplingRate(audioSamplingRate);
+        audioCaptureConfig.setAudioFormat(AudioFormat.AUDIO_FORMAT_ALAW);
         audioCaptureConfig.setVideoFormat(VideoFormat.VIDEO_FORMAT_NONE);
-        
-        audioCaptureConfig.setRTMPurl("")
-
-        audioCaptureConfig.setStreamerAudioMuxerInputBufferSize(20); // optional
-        audioCaptureConfig.setStreamerMuxerReorderByPtsBufferSize(1, andStartReorderSize: 0) // optional
-        audioCaptureConfig.setUseExternalAudioSource(false);
         
         audioCapture.open(audioCaptureConfig, callback: self)
     }
