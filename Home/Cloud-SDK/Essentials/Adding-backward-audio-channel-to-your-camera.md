@@ -102,6 +102,28 @@ CloudPlayerSDK object or a ready-made RTMP(S) URL obtained through the correspon
     }
 ```    
 
+## Additional features ##
+1. Additional processing of input audio data.
+   If you want to further modify the data received from the microphone,
+   you can take advantage of the built-in support for ffmpeg filters
+   https://ffmpeg.org/ffmpeg-filters.html#Audio-Filters
+   
+   For example, quite often, it is necessary to normalize audio data.
+   To do this, you can use the dynaudnorm filter.
+   http://underpop.online.fr/f/ffmpeg/help/dynaudnorm.htm.gz
+   by enabling additional processing and adding a filter to the list as shown below:
+```swift    
+    func setupAudioCapture() {
+        ...
+        audioCaptureConfig.advancedAudioInputEnablePreprocessing = 1;
+        audioCaptureConfig.advancedAudioInputPreprocessingFilters = [[
+        //"dynaudnorm" : "framelen=23:gausssize=5:peak=0.80:maxgain=10:targetrms=1"
+        "dynaudnorm" : "framelen=160"
+        ]]
+        ...
+    }
+```    
+
 ## Recommendations ##
 1. To achieve the minimum delay of the backward audio stream and the stability of the camera,
     it is recommended to start the work of the backward audio channel immediately at the start of stream playback 
