@@ -118,7 +118,7 @@ CloudPlayerSDK object or a ready-made RTMP(S) URL obtained through the correspon
         audioCaptureConfig.advancedAudioInputEnablePreprocessing = 1;
         audioCaptureConfig.advancedAudioInputPreprocessingFilters = [[
         //"dynaudnorm" : "framelen=23:gausssize=5:peak=0.80:maxgain=10:targetrms=1"
-        "dynaudnorm" : "framelen=160"
+        "dynaudnorm" : "framelen=160:gausssize=5"
         ]]
         ...
     }
